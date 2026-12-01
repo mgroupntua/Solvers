@@ -2,6 +2,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Utilities
 {
 	using System;
 	using System.Collections.Generic;
+	using System.Diagnostics;
 	using System.Linq;
 	using System.Text;
 	using System.Threading.Tasks;
@@ -56,6 +57,8 @@ namespace MGroup.Solvers.Multigrid.Tests.Utilities
 
 		public static IVector RunAnalysis(Model model, IAlgebraicModel algebraicModel, ISolver solver)
 		{
+			var watch = new Stopwatch();
+
 			// Structural problem provider
 			var problem = new ProblemStructural(model, algebraicModel);
 
@@ -64,8 +67,16 @@ namespace MGroup.Solvers.Multigrid.Tests.Utilities
 			var parentAnalyzer = new StaticAnalyzer(algebraicModel, problem, childAnalyzer);
 
 			// Run the analysis
+			watch.Start();
 			parentAnalyzer.Initialize();
+			watch.Stop();
+			Console.WriteLine("Initialization duration (ms): " + watch.ElapsedMilliseconds);
+
+			watch.Restart();
 			parentAnalyzer.Solve();
+			watch.Stop();
+			Console.WriteLine("Solution duration (ms): " + watch.ElapsedMilliseconds);
+			Console.WriteLine("Free dofs: " + solver.LinearSystem.RhsVector.Length);
 
 			return algebraicModel.LinearSystem.Solution;
 		}

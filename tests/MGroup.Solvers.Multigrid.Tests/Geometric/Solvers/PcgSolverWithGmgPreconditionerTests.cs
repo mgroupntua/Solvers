@@ -19,6 +19,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Solvers
 	using MGroup.NumericalAnalyzers;
 	using MGroup.Solvers.Direct;
 	using MGroup.Solvers.Iterative;
+	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.PreconditionedConjugateGradient;
 	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.PreconditionedConjugateGradient.Logging;
 	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary;
 	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
@@ -189,6 +190,44 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Solvers
 			(Model refModel, _) = GmgStandaloneSolverTests.CreateModelForCantilever2D_CaseB(numElements);
 			LinearStaticAnalysisUtilities.AssertEqualResultsAsDirectSolver(solution, refModel, 1E-10, 1E-7);
 			LinearStaticAnalysisUtilities.AssertConvergence(solver, mgBuilder.ResidualTolerance, numCyclesExpected);
+		}
+
+		//[Fact]
+		private static void TestCantilever3DPcgDiagonal() // Not multigrid. Just for comparison
+		{
+			// Setup model
+			int[] numElements = [16, 32, 48];
+			//int[] numElements = [8, 16, 24];
+			var grid = new UniformGrid3D(numElements[0] + 1, numElements[1] + 1, numElements[2] + 1);
+			grid.SetMajorMinorAxis(0, 2); // Different node order affects the results, due to smoother sensitivity
+
+			var example = new CantileverHexa8ElasticExample();
+			example.LengthX = 1.0;
+			example.LengthY = 2.0;
+			example.LengthZ = 3.0;
+			example.YoungModulus = 9E5;
+			example.PoissonRatio = 0.3;
+			example.SupportedAxis = 2;
+			example.EndPointLoads = [3000, 4000, 0];
+			Model model = example.CreateFemModel(grid);
+
+			// Setup solver
+			var pcgBuilder = new PcgAlgorithm.Factory();
+			pcgBuilder.Convergence = new PureResidualConvergence_v2();
+			pcgBuilder.ResidualTolerance = 1E-10;
+			var solverBuilder = new PcgSolver.Factory();
+			solverBuilder.PcgAlgorithm = pcgBuilder.Build();
+			var algebraicModel = solverBuilder.BuildAlgebraicModel(model);
+			PcgSolver solver = solverBuilder.BuildSolver(algebraicModel);
+
+			// Run analysis
+			IVector solution = LinearStaticAnalysisUtilities.RunAnalysis(model, algebraicModel, solver);
+
+			// Check correctness
+			LinearStaticAnalysisUtilities.AssertCorrectSolution(solver.LinearSystem, 1E-7);
+
+			// Check convergence
+			LinearStaticAnalysisUtilities.AssertConvergence(solver, pcgBuilder.ResidualTolerance, numCyclesExpected: 10);
 		}
 	}
 }
