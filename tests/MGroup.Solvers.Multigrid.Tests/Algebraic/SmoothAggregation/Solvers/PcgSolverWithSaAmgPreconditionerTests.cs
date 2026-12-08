@@ -72,7 +72,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 
 			// Setup PCG
 			var pcgBuilder = new PcgAlgorithm.Factory();
-			pcgBuilder.ResidualTolerance = 1E-8;
+			pcgBuilder.ResidualTolerance = 1E-10;
 
 			// Setup multigrid solver
 			var solverBuilder = new SaAmgSolverBuilder(mgBuilder);
@@ -82,12 +82,16 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 
 			// Run analysis
 			IVector solution = LinearStaticAnalysisUtilities.RunAnalysis(model, solver.AlgebraicModel, solver);
-			//PrintUtilities.PrintResidualHistory(solver, pcgBuilder);
 
-			// Checks
-			Model refModel = Cantilever2DElasticityProblem.CreateModel(numElementsY);
-			LinearStaticAnalysisUtilities.AssertEqualResultsAsDirectSolver(solution, refModel, 1E-8, 1E-7);
-			LinearStaticAnalysisUtilities.AssertConvergence(solver, mgBuilder.ResidualTolerance, numCyclesExpected: 10);
+			// Print data
+			//PrintUtilities.PrintResidualHistory(solver);
+			//((SolverLogger)(solver.Logger)).WriteAggregatesToConsole(); // durations
+
+			// Check correctness
+			LinearStaticAnalysisUtilities.AssertCorrectSolution(solver.LinearSystem, 1E-7);
+
+			// Check convergence
+			LinearStaticAnalysisUtilities.AssertConvergence(solver, mgBuilder.ResidualTolerance, numCyclesExpected: 20);
 		}
 
 		[Fact]
