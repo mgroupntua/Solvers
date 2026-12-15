@@ -92,12 +92,18 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 
 			// Check convergence
 			LinearStaticAnalysisUtilities.AssertConvergence(solver, mgBuilder.ResidualTolerance, numCyclesExpected: 20);
+			double[] residualNormsExpected =
+			[
+				1044.465935734187, 1994.9571925238438, 1104.6020302345507, 496.93487953013158, 170.31222302890291, 54.192380133916586, 21.158281629819331, 8.34220094462649, 2.079161588175753, 0.44379739192414369, 0.12681475977767837, 0.039536481721540076, 0.0095688514657668831, 0.0020089235983568551, 0.00057120840378014411, 0.0001359398402548515, 3.2638137500098474E-05, 7.0495933989547249E-06, 1.6759015198053333E-06, 4.6209358821542956E-07, 7.6780182806364025E-08
+			];
+			ResidualNormHistory residualHistory = ((SolverLogger)solver.Logger).GetResidualHistory(analysisStep: 0);
+			AssertUtilities.AssertEqualResidualHistories(residualNormsExpected, residualHistory, tolerance: 1E-15);
 		}
 
 		[Fact]
 		private static void TestCantilever3D()
 		{
-			int numElementsY = 16;
+			int numElementsY = 8;
 			Model model = Cantilever3DElasticityProblem.CreateModel(numElementsY);
 			double[] centroid = Cantilever3DElasticityProblem.Centroid;
 			IDofType[] translationDofs = [StructuralDof.TranslationX, StructuralDof.TranslationY, StructuralDof.TranslationZ];
@@ -118,7 +124,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 
 			// Setup PCG
 			var pcgBuilder = new PcgAlgorithm.Factory();
-			pcgBuilder.ResidualTolerance = 1E-8;
+			pcgBuilder.ResidualTolerance = 1E-10;
 
 			// Setup multigrid solver
 			var solverBuilder = new SaAmgSolverBuilder(mgBuilder);
@@ -129,10 +135,21 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 			// Run analysis
 			IVector solution = LinearStaticAnalysisUtilities.RunAnalysis(model, solver.AlgebraicModel, solver);
 
-			// Checks
-			Model refModel = Cantilever3DElasticityProblem.CreateModel(numElementsY);
-			LinearStaticAnalysisUtilities.AssertEqualResultsAsDirectSolver(solution, refModel, 1E-7, 1E-5);
-			LinearStaticAnalysisUtilities.AssertConvergence(solver, mgBuilder.ResidualTolerance, numCyclesExpected: 10);
+			// Print data
+			//PrintUtilities.PrintResidualHistory(solver);
+			//((SolverLogger)(solver.Logger)).WriteAggregatesToConsole(); // durations
+
+			// Check correctness
+			LinearStaticAnalysisUtilities.AssertCorrectSolution(solver.LinearSystem, 1E-7);
+
+			// Check convergence
+			LinearStaticAnalysisUtilities.AssertConvergence(solver, mgBuilder.ResidualTolerance, numCyclesExpected: 22);
+			double[] residualNormsExpected =
+			[
+				404.22604172722163, 785.77495279749928, 441.55016909759036, 187.22926040452046, 89.162552035050183, 31.872008207449042, 12.349924953426241, 8.7622552368743865, 4.654409181817396, 1.39382956468248, 0.44423474383362505, 0.13838343988990248, 0.034877149185510423, 0.0075823271639969, 0.0022958622914552355, 0.0006960079919191395, 0.0001872470970107217, 5.24869824674176E-05, 1.2262346057097714E-05, 2.5307426685328121E-06, 6.2729461045342578E-07, 1.6761085616285549E-07, 3.10813277728177E-08
+			];
+			ResidualNormHistory residualHistory = ((SolverLogger)solver.Logger).GetResidualHistory(analysisStep: 0);
+			AssertUtilities.AssertEqualResidualHistories(residualNormsExpected, residualHistory, tolerance: 1E-15);
 		}
 
 		private static void PrintResidualHistory(ISolverLogger solverLogger)
