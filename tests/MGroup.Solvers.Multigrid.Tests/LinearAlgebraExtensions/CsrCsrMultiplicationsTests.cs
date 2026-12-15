@@ -8,6 +8,12 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions
 
 	using MGroup.LinearAlgebra.Matrices;
 	using MGroup.Solvers.LinearAlgebraExtensions.Commons;
+	using MGroup.Solvers.LinearAlgebraExtensions.Input;
+	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
+	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.TestData;
+	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
+	using MGroup.Solvers.Multigrid.Tests.Utilities;
+	using MGroup.Solvers.Multigrid.Utilities;
 
 	using Xunit;
 
@@ -315,6 +321,33 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions
 			Assert.Equal(valuesCExpected, matrixC.RawValues);
 			Assert.Equal(colIndicesCExpected, matrixC.RawColIndices);
 			Assert.Equal(rowOffsetsCExpected, matrixC.RawRowOffsets);
+		}
+
+		[Theory]
+		[InlineData(false)]
+		[InlineData(true)]
+		public static void Test864x864Times864x24(bool dropNumericalZeros)
+		{
+			// Read the matrices from files
+			string directoryPath = Path.Combine(AppContext.BaseDirectory, "files", "sparse_864x864_times_864x24");
+			CsrMatrix matrixA = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, "csr_matrix_A.txt"));
+			CsrMatrix matrixB = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, "csr_matrix_B.txt"));
+			CsrMatrix expectedC = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, "csr_matrix_C.txt"));
+
+			// Validate inputs
+			Assert.Equal(864, matrixA.NumRows);
+			Assert.Equal(864, matrixA.NumColumns);
+			Assert.Equal(226080, matrixA.NumNonZeros);
+			Assert.Equal(864, matrixB.NumRows);
+			Assert.Equal(24, matrixB.NumColumns);
+			Assert.Equal(5184, matrixB.NumNonZeros);
+			Assert.Equal(864, expectedC.NumRows);
+			Assert.Equal(24, expectedC.NumColumns);
+			Assert.Equal(14328, expectedC.NumNonZeros);
+
+			// Perform operations and compare
+			CsrMatrix computedC = CsrCsrMultiplications.CsrTimesCsrToCsr(matrixA, matrixB, dropNumericalZeros, sortColumnIndicesOfRows: true);
+			AssertUtilities.AssertEqualCsr(expectedC, computedC, tolerance: 1E-15);
 		}
 	}
 }

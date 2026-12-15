@@ -37,6 +37,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Utilities
 		{
 			Assert.Equal(expected.NumRows, computed.NumRows);
 			Assert.Equal(expected.NumColumns, computed.NumColumns);
+			Assert.Equal(expected.NumNonZeros, computed.NumNonZeros);
 			Assert.Equal(expected.RawRowOffsets, computed.RawRowOffsets);
 			Assert.Equal(expected.RawColIndices, computed.RawColIndices);
 			if (tolerance is double tol)

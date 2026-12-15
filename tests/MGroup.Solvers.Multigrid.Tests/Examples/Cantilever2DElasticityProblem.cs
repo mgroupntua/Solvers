@@ -352,9 +352,6 @@ namespace MGroup.Solvers.Multigrid.Tests.Examples
 
 		private static int GlobalNode(int i, int j, int numElementsX, int numElementsY)
 		{
-			//#region DEBUG
-			//return i * (numElementsY + 1) + j;
-			//#endregion
 			return j * (numElementsX + 1) + i;
 		}
 

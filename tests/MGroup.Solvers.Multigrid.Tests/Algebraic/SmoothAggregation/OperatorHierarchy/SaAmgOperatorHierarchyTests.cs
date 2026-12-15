@@ -11,15 +11,24 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.OperatorHie
 	using MGroup.LinearAlgebra.Vectors;
 	using MGroup.MSolve.Discretization.Entities;
 	using MGroup.Solvers.DofOrdering;
+	using MGroup.Solvers.LinearAlgebraExtensions.Input;
 	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
+	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
 	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 	using MGroup.Solvers.LinearAlgebraExtensions.Random;
+	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
+	using MGroup.Solvers.Logging;
+	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.ConnectionStrength;
+	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Logging;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.OperatorHierarchy;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing;
+	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
+	using MGroup.Solvers.Multigrid.CycleSchedules;
 	using MGroup.Solvers.Multigrid.Restriction;
+	using MGroup.Solvers.Multigrid.Smoothing;
 	using MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
 	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
@@ -30,7 +39,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.OperatorHie
 	public static class SaAmgOperatorHierarchyTests
 	{
 		[Fact]
-		public static void TestBuildOperators_Cantilever8x4Elements()
+		public static void TestFullHierarchy_Elasticity8x4Elements()
 		{
 			int numLevelsRequested = 5;
 			CsrMatrix systemMatrix = Cantilever2D_8x4Elements_SaAmgResults.GetSystemMatrix(level: 0);
@@ -104,7 +113,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.OperatorHie
 		}
 
 		[Fact]
-		public static void TestBuildOperators_Poisson12Elements()
+		public static void TestFullHierarchy_Poisson12Elements()
 		{
 			int numLevelsRequested = 5;
 			double socTheta = 0.0;
@@ -170,6 +179,178 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.OperatorHie
 			AssertUtilities.AssertEqualCsr(expectedPt0, computedPt0, tolerance: 1E-30);
 			AssertUtilities.AssertEqualCsr(expectedP0, computedP0, tolerance: 1E-14);
 			AssertUtilities.AssertEqualCsr(expectedR0, computedR0, tolerance: 1E-14);
+		}
+
+		[Fact]
+		public static void TestHierarchySizes_Elasticity15x5x10()
+		{
+			int numElementsY = 5;
+			
+			SaAmgAlgorithm mg = RunSolverFor3DExample(numElementsY, 3);
+
+			var expectedHierarchy = new SaAmgHierarchyLog();
+			expectedHierarchy.NumLevels = 3;
+
+			// Level 0
+			expectedHierarchy.LogSystemMatrix(2970, 2970, 128680);
+			expectedHierarchy.LogStrengthOfConnection(2970, 2970, 128680);
+			expectedHierarchy.LogNumAggregates(40);
+			expectedHierarchy.LogNumNullspaceCandidateVectors(6);
+			expectedHierarchy.LogTentativeProlongation(2970, 240, 17820);
+			expectedHierarchy.LogProlongation(2970, 240, 73554);
+			expectedHierarchy.LogRestriction(240, 2970, 73554);
+
+			// Level 1
+			expectedHierarchy.LogSystemMatrix(240, 240, 34848);
+			expectedHierarchy.LogStrengthOfConnection(40, 40, 968);
+			expectedHierarchy.LogNumAggregates(2);
+			expectedHierarchy.LogNumNullspaceCandidateVectors(6);
+			expectedHierarchy.LogTentativeProlongation(240, 12, 1440);
+			expectedHierarchy.LogProlongation(240, 12, 2700);
+			expectedHierarchy.LogRestriction(12, 240, 2700);
+
+			// Level 2 (coarsest)
+			expectedHierarchy.LogSystemMatrix(12, 12, 144);
+			expectedHierarchy.LogNumNullspaceCandidateVectors(6);
+
+			// Comparisons
+			AssertUtilities.AssertEqualHierarchyLogs(expectedHierarchy, mg.Logger.GetOperatorHierarchy(analysisStep: 0));
+		}
+
+		[Fact]
+		public static void TestFullHierarchy_Elasticity24x8x16()
+		{
+			// Define problem
+			int numElementsY = 8;
+			(DokRowMajor dokA, _) = Cantilever3DElasticityProblem.CreateLinearSystem(numElementsY);
+			dokA.DropEntriesBelowMagnitude(1E-10, false);
+			CsrMatrix systemMatrix = dokA.BuildCsrMatrix(sortColsOfEachRow: true);
+
+			// Setup hierarchy
+			int numLevelsRequested = 3;
+			var terminationCriterion = new SystemSizeBasedTermination(10);
+			var socStrategy = new SymmetricStrengthOfConnection(theta: 0);
+			var aggregationStrategy = new StandardAggregation();
+			var candidateFittingStrategy = new BlockCandidatesFitting(orthonormalizationTolerance: 1E-10);
+			IJacobiWeightingStrategy weightingStrategy = new GershgorinJacobiWeighting(dampingFactor: 4.0 / 3);
+			var prolongationSmoothing = new JacobiProlongationSmoothing(weightingStrategy, degree: 1);
+			var restrictionStrategy = new UnscaledTransposeRestriction();
+
+			var relaxation = new StationaryIterationCandidatesRelaxation(new SgsIterationCsr(), numSteps: 4);
+			var candidateRelaxationStrategies = new List<INearNullspaceCandidatesRelaxationStrategy>();
+			for (int i = 0; i < numLevelsRequested - 1; i++)
+			{
+				candidateRelaxationStrategies.Add(relaxation.CopyWithInitialSettings());
+			}
+
+			double[,] matrixB = Cantilever3DElasticityProblem.CreateNullspaceCandidateVectors(numElementsY);
+			var candidateSelectionStrategy = new MockElasticityNullspaceCandidateSelection(matrixB);
+
+			// Calculate hierarchy
+			var hierarchy = new SaAmgOperatorHierarchy(numLevelsRequested, terminationCriterion, socStrategy, aggregationStrategy, candidateSelectionStrategy, candidateRelaxationStrategies, candidateFittingStrategy, prolongationSmoothing, restrictionStrategy, discardIntermediateData: false);
+			hierarchy.BuildOperators(systemMatrix, new MockLogger());
+
+			// Checks
+			string directoryPath = Path.Combine(AppContext.BaseDirectory, "files", "pyamg", "cantilever_24x8x16");
+			var fullMatrixReader = new FullMatrixReader(firstLineIsDimensions: true, colSeparators: [',']);
+			var intArrayReader = new IntArray1DReader(firstLineIsLength: true, separators: [',']);
+			for (int lvl = 0; lvl < hierarchy.NumLevels; lvl++)
+			{
+				// System matrix
+				CsrMatrix expectedA = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, $"A{lvl}.txt"));
+				expectedA.SortColumnIndicesOfEachRow();
+				CsrMatrix computedA = hierarchy.GetSystemMatrix(lvl);
+				AssertUtilities.AssertEqualCsr(expectedA, computedA, tolerance: 1E-7);
+
+				// Nullspace candidates
+				Matrix expectedB = fullMatrixReader.ReadFile(Path.Combine(directoryPath, $"B{lvl}.txt"));
+				Matrix computedB = hierarchy.GetNullspaceCandidates(lvl);
+				var matrixComparer = new MatrixComparer(tolerance: 1E-7);
+				matrixComparer.AssertEqual(expectedB, computedB);
+
+				if (lvl == hierarchy.NumLevels - 1)
+				{
+					break;
+				}
+
+				// Strength of connection
+				CsrMatrix expectedC = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, $"C{lvl}.txt"));
+				expectedC.SortColumnIndicesOfEachRow();
+				CsrMatrix computedC = hierarchy.GetStrengthOfConnectionMatrix(lvl);
+				AssertUtilities.AssertEqualCsr(expectedC, computedC, tolerance: 1E-15);
+
+				// Intermediate aggregation data
+				int[] expectedAggregatesOfGraphNodes = intArrayReader.ReadFile(Path.Combine(directoryPath, $"aggTj{lvl}.txt"));
+				int[] expectedRootGraphNodes = intArrayReader.ReadFile(Path.Combine(directoryPath, $"aggCpts{lvl}.txt"));
+				AggregateCollection aggregates = hierarchy.GetAggregates(lvl);
+				Assert.Equal(expectedAggregatesOfGraphNodes, aggregates.AggregatesOfGraphNodes);
+				Assert.Equal(expectedRootGraphNodes, aggregates.RootGraphNodesOfAggregates);
+
+				// Aggregate operator matrix
+				CsrMatrix expectedAggOp = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, $"AggOp{lvl}.txt"));
+				expectedAggOp.SortColumnIndicesOfEachRow();
+				CsrMatrix computedAggOp = aggregates.BuildAggregateMembershipMatrix();
+				AggregationUtilities.ValidateAggregateMembershipMatrix(aggregates, computedAggOp);
+				computedAggOp.SortColumnIndicesOfEachRow();
+				AssertUtilities.AssertEqualCsr(expectedAggOp, computedAggOp, tolerance: 1E-15);
+
+				// Tentative prolongation
+				CsrMatrix expectedT = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, $"T{lvl}.txt"));
+				//expectedT.SortColumnIndicesOfEachRow();
+				CsrMatrix computedT = hierarchy.GetTentativeProlongation(lvl);
+				//computedT.SortColumnIndicesOfEachRow();
+				AssertUtilities.AssertEqualCsr(expectedT, computedT, tolerance: 1E-7);
+
+				// Prolongation
+				CsrMatrix expectedP = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, $"P{lvl}.txt"));
+				expectedP.SortColumnIndicesOfEachRow();
+				CsrMatrix computedP = hierarchy.GetProlongation(lvl);
+				AssertUtilities.AssertEqualCsr(expectedP, computedP, tolerance: 1E-7);
+
+				// Restriction
+				CsrMatrix expectedR = CsrMatrixReader.ReadFromFile(Path.Combine(directoryPath, $"R{lvl}.txt"));
+				CsrMatrix computedR = hierarchy.GetRestriction(lvl);
+				AssertUtilities.AssertEqualCsr(expectedR, computedR, tolerance: 1E-7);
+			}
+		}
+
+		private static SaAmgAlgorithm RunSolverFor3DExample(int numElementsY, int numLevels)
+		{
+			(DokRowMajor dokA, Vector rhs) = Cantilever3DElasticityProblem.CreateLinearSystem(numElementsY);
+			dokA.DropEntriesBelowMagnitude(1E-10, false);
+			CsrMatrix systemMatrix = dokA.BuildCsrMatrix(sortColsOfEachRow: true);
+
+			// Nullspace for 3D elasticity
+			double[,] matrixB = Cantilever3DElasticityProblem.CreateNullspaceCandidateVectors(numElementsY);
+			var candidateSelectionStrategy = new MockElasticityNullspaceCandidateSelection(matrixB);
+
+			// Setup multigrid
+			var mgBuilder = new SaAmgAlgorithm.Builder(numLevelsRequested: numLevels, maxCycles: 1000);
+			mgBuilder.ResidualTolerance = 1E-8;
+			mgBuilder.StrengthOfConnection = new SymmetricStrengthOfConnection(theta: 0.0);
+			mgBuilder.Aggregation = new StandardAggregation();
+			mgBuilder.SetNullspaceCandidatesRelaxationAll(new StationaryIterationCandidatesRelaxation(new SgsIterationCsr(), numSteps: 4));
+			mgBuilder.NullspaceCandidatesFitting = new BlockCandidatesFitting(orthonormalizationTolerance: 1E-10);
+			IJacobiWeightingStrategy weighting = new GershgorinJacobiWeighting(dampingFactor: 4.0 / 3);
+			mgBuilder.ProlongationSmoothing = new JacobiProlongationSmoothing(weighting, degree: 1);
+			mgBuilder.RestrictionStrategy = new UnscaledTransposeRestriction();
+			mgBuilder.SetSmoothers(new StationaryIterationSmoother(new SgsIterationCsr(), numSteps: 1));
+			mgBuilder.CoarsestSystemSolver = new CholeskyCscCoarseSolver(mgBuilder.LinearAlgebraProvider, new AmdSymmetricOrdering());
+			mgBuilder.CycleSchedule = new VCycleSchedule();
+			mgBuilder.DiscardIntermediateHierarchyData = false;
+			mgBuilder.NullspaceCandidatesSelection = candidateSelectionStrategy;
+			mgBuilder.CoarseningTermination = new SystemSizeBasedTermination(targetMinSize: 20);
+			mgBuilder.ResidualTolerance = 1E-8;
+			mgBuilder.DiscardIntermediateHierarchyData = false;
+			
+			// Run multigrid
+			SaAmgAlgorithm mg = mgBuilder.Build();
+			Vector solution = Vector.CreateZero(rhs.Length);
+			mg.Initialize();
+			mg.PrepareForNewLinearSystemMatrix(systemMatrix);
+			mg.SolveLinearSystem(rhs, solution);
+
+			return mg;
 		}
 	}
 }

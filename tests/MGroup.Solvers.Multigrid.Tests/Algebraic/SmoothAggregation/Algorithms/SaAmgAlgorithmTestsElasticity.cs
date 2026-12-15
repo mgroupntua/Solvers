@@ -179,7 +179,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Algorithms
 		}
 
 		[Fact]
-		public static void TestForCantilever3D()
+		public static void TestForCantilever3D_15x5x10()
 		{
 			int numElementsY = 5;
 			(DokRowMajor dokA, Vector rhs) = Cantilever3DElasticityProblem.CreateLinearSystem(numElementsY);
