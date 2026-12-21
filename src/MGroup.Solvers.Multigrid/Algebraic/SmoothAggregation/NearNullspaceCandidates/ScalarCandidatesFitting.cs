@@ -6,8 +6,7 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCand
 	using System.Text;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Orthogonalization;
+	using MGroup.LinearAlgebra.Orthogonalization;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
 
 	public class ScalarCandidatesFitting : INullspaceCandidatesFittingStrategy

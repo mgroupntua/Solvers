@@ -5,8 +5,7 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.ConnectionStrengt
 	using System.Text;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
+	using MGroup.LinearAlgebra.Matrices.Builders;
 
 	/// <summary>
 	/// Calculates the symmetric strength-of-connection measure of real scalar symmetric sparse matrices.

@@ -7,8 +7,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Utilities
 	using System.Threading.Tasks;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
+	using MGroup.LinearAlgebra.Matrices.Builders;
 
 	public static class MatrixUtilities
 	{

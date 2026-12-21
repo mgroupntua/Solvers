@@ -19,7 +19,6 @@ namespace MGroup.Solvers.Multigrid.Tests.Utilities
 	using MGroup.NumericalAnalyzers;
 	using MGroup.Solvers.Direct;
 	using MGroup.Solvers.LinearSystem;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
 
 	using Xunit;
 

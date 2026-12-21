@@ -4,10 +4,9 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing
 	using System.Collections.Generic;
 	using System.Text;
 
+	using MGroup.LinearAlgebra.Eigensystems;
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.EigenSystems;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Random;
+	using MGroup.LinearAlgebra.RandomNumberGeneration;
 
 	public class SpectralRadiusJacobiWeighting : IJacobiWeightingStrategy
 	{

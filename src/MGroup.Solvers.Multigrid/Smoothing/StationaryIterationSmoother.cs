@@ -4,9 +4,9 @@ namespace MGroup.Solvers.Multigrid.Smoothing
 	using System.Collections.Generic;
 	using System.Text;
 
+	using MGroup.LinearAlgebra.Iterative.Stationary;
 	using MGroup.LinearAlgebra.Matrices;
 	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary;
 
 	public class StationaryIterationSmoother : IMultigridSmoother
 	{

@@ -7,10 +7,9 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.NearNullspa
 	using System.Threading.Tasks;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
+	using MGroup.Solvers.Multigrid.Tests.Utilities;
 
 	using Xunit;
 

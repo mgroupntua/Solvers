@@ -1,6 +1,5 @@
 namespace MGroup.Solvers.Multigrid.Tests.TestOptions
 {
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
 	using MGroup.Solvers.Multigrid.CycleSchedules;
 
 	public enum Cycles

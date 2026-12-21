@@ -5,26 +5,17 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation
 	using System.Diagnostics;
 	using System.Text;
 
+	using MGroup.LinearAlgebra.Iterative.Stationary.CSR;
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.LinearAlgebra.SchurComplements.SubmatrixExtractors;
-	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.MSolve.DataStructures;
-	using MGroup.MSolve.Solution;
-	using MGroup.MSolve.Solution.AlgebraicModel;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
-	using MGroup.Solvers.LinearAlgebraExtensions.Random;
-	using MGroup.Solvers.LinearSystem;
-	using MGroup.Solvers.Logging;
+	using MGroup.LinearAlgebra.RandomNumberGeneration;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.ConnectionStrength;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Logging;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.OperatorHierarchy;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing;
 	using MGroup.Solvers.Multigrid.Algorithms;
 	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
 	using MGroup.Solvers.Multigrid.CycleSchedules;
-	using MGroup.Solvers.Multigrid.Geometric.Grids;
 	using MGroup.Solvers.Multigrid.Logging;
 	using MGroup.Solvers.Multigrid.Smoothing;
 

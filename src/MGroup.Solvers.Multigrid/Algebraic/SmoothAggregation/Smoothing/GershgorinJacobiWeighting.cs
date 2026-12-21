@@ -5,7 +5,6 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing
 	using System.Text;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
 
 	public class GershgorinJacobiWeighting : IJacobiWeightingStrategy
 	{

@@ -4,9 +4,9 @@ namespace MGroup.Solvers.Multigrid.GalerkinProducts
 	using System.Collections.Generic;
 	using System.Text;
 
+	using MGroup.LinearAlgebra.Commons;
 	using MGroup.LinearAlgebra.Exceptions;
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Commons;
 
 	public class GalerkinProductCsr : IGalerkinProduct
 	{

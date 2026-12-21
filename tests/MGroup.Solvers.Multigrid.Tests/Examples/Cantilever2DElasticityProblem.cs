@@ -12,13 +12,12 @@ namespace MGroup.Solvers.Multigrid.Tests.Examples
 	using MGroup.Constitutive.Structural.Planar;
 	using MGroup.Constitutive.Structural.Transient;
 	using MGroup.FEM.Structural.Continuum;
-	using MGroup.LinearAlgebra.Matrices;
+	using MGroup.LinearAlgebra.Matrices.Builders;
 	using MGroup.LinearAlgebra.Vectors;
 	using MGroup.MSolve.Discretization;
 	using MGroup.MSolve.Discretization.Dofs;
 	using MGroup.MSolve.Discretization.Entities;
 	using MGroup.Solvers.DofOrdering;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 	using MGroup.Solvers.Multigrid.Geometric.Grids;
 
 	public static class Cantilever2DElasticityProblem

@@ -7,13 +7,8 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Smoothing
 	using System.Threading.Tasks;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.EigenSystems;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
-	using MGroup.Solvers.LinearAlgebraExtensions.Random;
+	using MGroup.LinearAlgebra.RandomNumberGeneration;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing;
-	using MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
 	using MGroup.Solvers.Multigrid.Tests.Utilities;
 

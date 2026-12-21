@@ -16,7 +16,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.NearNullspa
 	using MGroup.Solvers.LinearSystem;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
+	using MGroup.Solvers.Multigrid.Tests.Utilities;
 	using MGroup.Solvers.Tests.Mocks;
 
 	using Xunit;

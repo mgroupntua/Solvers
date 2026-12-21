@@ -5,16 +5,13 @@ namespace MGroup.Solvers.Multigrid.CoarseSystemSolvers
 	using System.Diagnostics;
 	using System.Text;
 
-
+	using MGroup.LinearAlgebra.Commons;
 	using MGroup.LinearAlgebra.Exceptions;
 	using MGroup.LinearAlgebra.Implementations;
 	using MGroup.LinearAlgebra.Matrices;
+	using MGroup.LinearAlgebra.Reordering;
 	using MGroup.LinearAlgebra.Triangulation;
 	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.Commons;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
-	using MGroup.Solvers.LinearAlgebraExtensions.Vectors;
 
 	public class CholeskyCscCoarseSolver : ICoarseSystemSolver
 	{
@@ -94,9 +91,9 @@ namespace MGroup.Solvers.Multigrid.CoarseSystemSolvers
 		public void Solve(Vector rhs, Vector solution)
 		{
 			Debug.Assert((factorization != null) && (permutation != null) && (permutationInverse != null) && (rhsPermuted != null) && (solutionPermuted != null));
-			rhs.PermuteIntoResult(permutation, rhsPermuted);
+			permutation.PermuteVectorIntoResult(rhs, rhsPermuted);
 			factorization.SolveLinearSystem(rhsPermuted, solutionPermuted);
-			solutionPermuted.PermuteIntoResult(permutationInverse, solution);
+			permutationInverse.PermuteVectorIntoResult(solutionPermuted, solution);
 		}
 
 		private void ReleaseResources()

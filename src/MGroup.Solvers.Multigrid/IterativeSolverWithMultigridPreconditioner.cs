@@ -7,13 +7,12 @@ namespace MGroup.Solvers.Multigrid
 
 	using MGroup.LinearAlgebra.Iterative;
 	using MGroup.LinearAlgebra.Iterative.PreconditionedConjugateGradient;
+	using MGroup.LinearAlgebra.Iterative.PreconditionedConjugateGradient.Logging;
 	using MGroup.LinearAlgebra.Matrices;
 	using MGroup.MSolve.DataStructures;
 	using MGroup.MSolve.Solution;
 	using MGroup.MSolve.Solution.AlgebraicModel;
 	using MGroup.MSolve.Solution.LinearSystem;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.PreconditionedConjugateGradient;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.PreconditionedConjugateGradient.Logging;
 	using MGroup.Solvers.LinearSystem;
 	using MGroup.Solvers.Logging;
 	using MGroup.Solvers.Multigrid.Algorithms;
@@ -38,7 +37,7 @@ namespace MGroup.Solvers.Multigrid
 			this.preconditioner = new MultigridPreconditioner(multigrid);
 
 			// Use specif convergence and logging in PCG
-			pcgBuilder.Convergence = new PureResidualConvergence_v2();
+			pcgBuilder.Convergence = new PureResidualConvergence();
 			pcgBuilder.Logger = new ResidualNormLogger();
 			this.pcg = pcgBuilder.Build();
 

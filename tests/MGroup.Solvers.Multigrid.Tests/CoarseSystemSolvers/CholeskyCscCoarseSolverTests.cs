@@ -8,10 +8,11 @@ namespace MGroup.Solvers.Multigrid.Tests.CoarseSystemSolvers
 
 	using MGroup.LinearAlgebra.Implementations.Managed;
 	using MGroup.LinearAlgebra.Matrices;
+	using MGroup.LinearAlgebra.Reordering;
 	using MGroup.LinearAlgebra.Vectors;
 	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
-	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
+	using MGroup.Solvers.Multigrid.Tests.Examples;
+	using MGroup.Solvers.Multigrid.Tests.Utilities;
 
 	using Xunit;
 

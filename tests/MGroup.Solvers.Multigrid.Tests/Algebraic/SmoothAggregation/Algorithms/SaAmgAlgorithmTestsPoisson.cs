@@ -6,12 +6,11 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Algorithms
 	using System.Text;
 	using System.Threading.Tasks;
 
+	using MGroup.LinearAlgebra.Iterative.Stationary.CSR;
 	using MGroup.LinearAlgebra.Matrices;
+	using MGroup.LinearAlgebra.Matrices.Builders;
+	using MGroup.LinearAlgebra.Reordering;
 	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
-	using MGroup.Solvers.LinearAlgebraExtensions.Random;
-	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
 	using MGroup.Solvers.Logging;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
@@ -20,16 +19,12 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Algorithms
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCandidates;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.OperatorHierarchy;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing;
-	using MGroup.Solvers.Multigrid.Algorithms;
 	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
 	using MGroup.Solvers.Multigrid.CycleSchedules;
-	using MGroup.Solvers.Multigrid.Logging;
 	using MGroup.Solvers.Multigrid.Restriction;
 	using MGroup.Solvers.Multigrid.Smoothing;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
 	using MGroup.Solvers.Multigrid.Tests.Utilities;
-	using MGroup.Solvers.Multigrid.Utilities;
 
 	using Xunit;
 

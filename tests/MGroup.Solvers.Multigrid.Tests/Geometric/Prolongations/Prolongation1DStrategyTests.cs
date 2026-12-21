@@ -7,7 +7,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Prolongations
 	using System.Threading.Tasks;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
+	using MGroup.LinearAlgebra.Matrices.Builders;
 	using MGroup.Solvers.Multigrid.Geometric.Grids;
 	using MGroup.Solvers.Multigrid.Geometric.Prolongations;
 	using MGroup.Solvers.Multigrid.Tests.Geometric.Grids;

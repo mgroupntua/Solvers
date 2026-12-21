@@ -4,7 +4,7 @@ namespace MGroup.Solvers.Multigrid.Geometric.Prolongations
 	using System.Collections.Generic;
 	using System.Text;
 
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
+	using MGroup.LinearAlgebra.Matrices.Builders;
 	using MGroup.Solvers.Multigrid.Geometric.Grids;
 
 	public interface IGeometricProlongationStrategy

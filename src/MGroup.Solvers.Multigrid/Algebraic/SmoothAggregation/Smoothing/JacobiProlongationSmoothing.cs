@@ -4,11 +4,8 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing
 	using System.Collections.Generic;
 	using System.Text;
 
+	using MGroup.LinearAlgebra.Commons;
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Commons;
-	using MGroup.Solvers.LinearAlgebraExtensions.EigenSystems;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Random;
 
 	public class JacobiProlongationSmoothing : IProlongationSmoothingStrategy
 	{

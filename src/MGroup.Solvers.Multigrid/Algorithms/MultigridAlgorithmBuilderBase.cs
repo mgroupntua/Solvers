@@ -7,21 +7,8 @@ namespace MGroup.Solvers.Multigrid.Algorithms
 
 	using MGroup.LinearAlgebra;
 	using MGroup.LinearAlgebra.Implementations;
-	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.MSolve.DataStructures;
-	using MGroup.MSolve.Solution;
-	using MGroup.MSolve.Solution.AlgebraicModel;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
-	using MGroup.Solvers.LinearAlgebraExtensions.Random;
-	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
-	using MGroup.Solvers.LinearSystem;
-	using MGroup.Solvers.Logging;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.ConnectionStrength;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCandidates;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.OperatorHierarchy;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing;
+	using MGroup.LinearAlgebra.Iterative.Stationary.CSR;
+	using MGroup.LinearAlgebra.Reordering;
 	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
 	using MGroup.Solvers.Multigrid.CycleSchedules;
 	using MGroup.Solvers.Multigrid.Restriction;

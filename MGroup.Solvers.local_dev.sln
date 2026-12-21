@@ -1,32 +1,8 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.13.12514.329 stable
+VisualStudioVersion = 18.13.12514.329
 MinimumVisualStudioVersion = 10.0.40219.1
-
-# ------------------------
-# Local Dev Solution File
-# ------------------------
-# This solution includes external repo dependencies as project references. It is for cross-repo development.
-# DO NOT use it for publishing or CI/CD.
-# DO NOT COMMIT new code under "dependencies". They are read-only links.
-# It includes local project references to the projects:
-# - MGroup.Constitutive.Structural
-# - MGroup.Constitutive.Structural.MachineLearning
-# - MGroup.Constitutive.Thermal
-# - MGroup.Environments
-# - MGroup.FEM
-# - MGroup.FEM.Structural
-# - MGroup.FEM.Thermal
-# - MGroup.LinearAlgebra
-# - MGroup.LinearAlgebra.Distributed
-# - MGroup.LinearAlgebra.Implementations.NativeWin64
-# - MGroup.MachineLearning
-# - MGroup.MachineLearning.TensorFlow
-# - MGroup.MSolve.Core
-# - MGroup.NumericalAnalyzers
-# - MGroup.NumericalAnalyzers.Discretization
-# -------------------------------------------------------------
-
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{9516266B-5BDB-4C5E-AA63-8D560BC7B1F4}"
 	ProjectSection(SolutionItems) = preProject
 		README.md = README.md
@@ -52,12 +28,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.LinearAlgebra.Distri
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Environments", "..\Environments\src\MGroup.Environments\MGroup.Environments.csproj", "{826FD467-A574-5CB6-3EF5-52854C311BAF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Constitutive.Structural.MachineLearning", "..\MachineLearning\src\MGroup.Constitutive.Structural.MachineLearning\MGroup.Constitutive.Structural.MachineLearning.csproj", "{F978EBF7-D88F-2C7A-91E1-899A865C0984}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.MachineLearning", "..\MachineLearning\src\MGroup.MachineLearning\MGroup.MachineLearning.csproj", "{E8AAA58B-B76B-CD9B-8C6D-67F4C0FD62BA}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.MachineLearning.TensorFlow", "..\MachineLearning\src\MGroup.MachineLearning.TensorFlow\MGroup.MachineLearning.TensorFlow.csproj", "{AE9C5369-4597-803E-6696-2E8E2F14BAB8}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Constitutive.Structural", "..\Constitutive\src\MGroup.Constitutive.Structural\MGroup.Constitutive.Structural.csproj", "{00B6F52A-896D-1861-1759-8A0906FDDEB7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Constitutive.Thermal", "..\Constitutive\src\MGroup.Constitutive.Thermal\MGroup.Constitutive.Thermal.csproj", "{ADD33C7E-F018-5F3D-FA04-6FA4D006790D}"
@@ -73,6 +43,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.NumericalAnalyzers.Discretization", "..\NumericalAnalyzers\src\MGroup.NumericalAnalyzers.Discretization\MGroup.NumericalAnalyzers.Discretization.csproj", "{F2801551-2FEE-27F9-431C-81B867B7A974}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.NumericalAnalyzers", "..\NumericalAnalyzers\src\MGroup.NumericalAnalyzers\MGroup.NumericalAnalyzers.csproj", "{365CA7FC-651F-14CC-698D-286E86FE4473}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Solvers.Multigrid", "src\MGroup.Solvers.Multigrid\MGroup.Solvers.Multigrid.csproj", "{4932F375-C754-38C1-45B8-CE8858524DE4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Solvers.Multigrid.Tests", "tests\MGroup.Solvers.Multigrid.Tests\MGroup.Solvers.Multigrid.Tests.csproj", "{AD786D31-4B59-311B-931D-3EFD4585AF95}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -112,18 +86,6 @@ Global
 		{826FD467-A574-5CB6-3EF5-52854C311BAF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{826FD467-A574-5CB6-3EF5-52854C311BAF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{826FD467-A574-5CB6-3EF5-52854C311BAF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F978EBF7-D88F-2C7A-91E1-899A865C0984}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F978EBF7-D88F-2C7A-91E1-899A865C0984}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F978EBF7-D88F-2C7A-91E1-899A865C0984}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F978EBF7-D88F-2C7A-91E1-899A865C0984}.Release|Any CPU.Build.0 = Release|Any CPU
-		{E8AAA58B-B76B-CD9B-8C6D-67F4C0FD62BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E8AAA58B-B76B-CD9B-8C6D-67F4C0FD62BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E8AAA58B-B76B-CD9B-8C6D-67F4C0FD62BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E8AAA58B-B76B-CD9B-8C6D-67F4C0FD62BA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{AE9C5369-4597-803E-6696-2E8E2F14BAB8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{AE9C5369-4597-803E-6696-2E8E2F14BAB8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{AE9C5369-4597-803E-6696-2E8E2F14BAB8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{AE9C5369-4597-803E-6696-2E8E2F14BAB8}.Release|Any CPU.Build.0 = Release|Any CPU
 		{00B6F52A-896D-1861-1759-8A0906FDDEB7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{00B6F52A-896D-1861-1759-8A0906FDDEB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{00B6F52A-896D-1861-1759-8A0906FDDEB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -156,6 +118,14 @@ Global
 		{365CA7FC-651F-14CC-698D-286E86FE4473}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{365CA7FC-651F-14CC-698D-286E86FE4473}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{365CA7FC-651F-14CC-698D-286E86FE4473}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4932F375-C754-38C1-45B8-CE8858524DE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4932F375-C754-38C1-45B8-CE8858524DE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4932F375-C754-38C1-45B8-CE8858524DE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4932F375-C754-38C1-45B8-CE8858524DE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -169,9 +139,6 @@ Global
 		{C16E706B-1CA9-A15F-7294-2E62EA29BFFA} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{F3035FA9-7CD9-9ACD-4CE2-12983619028B} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{826FD467-A574-5CB6-3EF5-52854C311BAF} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
-		{F978EBF7-D88F-2C7A-91E1-899A865C0984} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
-		{E8AAA58B-B76B-CD9B-8C6D-67F4C0FD62BA} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
-		{AE9C5369-4597-803E-6696-2E8E2F14BAB8} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{00B6F52A-896D-1861-1759-8A0906FDDEB7} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{ADD33C7E-F018-5F3D-FA04-6FA4D006790D} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{623967B2-04DF-1695-3469-5CC83779B7D1} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
@@ -180,6 +147,8 @@ Global
 		{FF50EB42-B90B-1641-7347-5356AD8026D8} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{F2801551-2FEE-27F9-431C-81B867B7A974} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{365CA7FC-651F-14CC-698D-286E86FE4473} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{4932F375-C754-38C1-45B8-CE8858524DE4} = {9516266B-5BDB-4C5E-AA63-8D560BC7B1F4}
+		{AD786D31-4B59-311B-931D-3EFD4585AF95} = {70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C4A38F9A-7AAB-41F9-BA59-93D03FCB7902}

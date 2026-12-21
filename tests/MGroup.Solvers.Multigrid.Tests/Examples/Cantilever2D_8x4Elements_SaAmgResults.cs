@@ -1,19 +1,10 @@
 using MGroup.LinearAlgebra.Matrices;
 
-using Newtonsoft.Json.Linq;
-
 namespace MGroup.Solvers.Multigrid.Tests.Examples
 {
 	using System;
-	using System.Collections.Generic;
-	using System.Linq;
-	using System.Reflection.Emit;
-	using System.Text;
-	using System.Threading.Tasks;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
-	using MGroup.Solvers.Multigrid.Tests.Utilities;
 
 	/// <summary>
 	/// Results obtained from PyAMG for a cantilever beam with 8x4 Quad4 elements, solved by Smooth Aggregation AMG with these parameters:

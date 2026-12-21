@@ -5,7 +5,6 @@ namespace MGroup.Solvers.Multigrid.Restriction
 	using System.Text;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 
 	public class FullWeightingRestrictionStrategy : IRestrictionStrategy
 	{

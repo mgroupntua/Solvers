@@ -1,4 +1,4 @@
-namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
+namespace MGroup.Solvers.Multigrid.Tests.Utilities
 {
 	using MGroup.LinearAlgebra.Commons;
 	using MGroup.LinearAlgebra.Matrices;
@@ -16,7 +16,7 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
 
 		public MatrixComparer(double tolerance = 1e-13)
 		{
-			this.valueComparer = new ValueComparer(tolerance);
+			valueComparer = new ValueComparer(tolerance);
 		}
 
 		public bool AreEqual(double a, double b) => valueComparer.AreEqual(a, b);
@@ -63,7 +63,7 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
 		{
 			int m = a.GetLength(0);
 			int n = a.GetLength(1);
-			if ((b.GetLength(0) != m) || (b.GetLength(1) != n))
+			if (b.GetLength(0) != m || b.GetLength(1) != n)
 			{
 				return false;
 			}
@@ -126,7 +126,7 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
 		{
 			int m = a.NumRows;
 			int n = a.NumColumns;
-			if ((b.NumRows != m) || (b.NumColumns != n))
+			if (b.NumRows != m || b.NumColumns != n)
 			{
 				return false;
 			}
@@ -149,7 +149,7 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
 		{
 			int m = a.GetLength(0);
 			int n = a.GetLength(1);
-			if ((b.NumRows != m) || (b.NumColumns != n))
+			if (b.NumRows != m || b.NumColumns != n)
 			{
 				return false;
 			}
@@ -175,7 +175,7 @@ namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
 		{
 			int m = a.GetLength(0);
 			int n = a.GetLength(1);
-			if ((b.NumRows != m) || (b.NumColumns != n))
+			if (b.NumRows != m || b.NumColumns != n)
 			{
 				return false;
 			}

@@ -1,17 +1,11 @@
-using MGroup.LinearAlgebra.Matrices;
-
-using Newtonsoft.Json.Linq;
-
 namespace MGroup.Solvers.Multigrid.Tests.Examples
 {
 	using System;
 	using System.Collections.Generic;
 	using System.Linq;
 	using System.Text;
-	using System.Threading.Tasks;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
 	using MGroup.Solvers.Multigrid.Tests.Utilities;
 
 	public static class Poisson1D_12Elements_SaAmgResults

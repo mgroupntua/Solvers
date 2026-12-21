@@ -9,22 +9,13 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Solvers
 	using MGroup.Constitutive.Structural;
 	using MGroup.LinearAlgebra.Implementations.Managed;
 	using MGroup.LinearAlgebra.Iterative.PreconditionedConjugateGradient;
-	using MGroup.LinearAlgebra.Iterative.PreconditionedConjugateGradient.Logging;
-	using MGroup.LinearAlgebra.Matrices;
+	using MGroup.LinearAlgebra.Iterative.Stationary;
+	using MGroup.LinearAlgebra.Iterative.Stationary.CSR;
+	using MGroup.LinearAlgebra.Reordering;
 	using MGroup.LinearAlgebra.Vectors;
 	using MGroup.MSolve.Discretization.Dofs;
 	using MGroup.MSolve.Discretization.Entities;
-	using MGroup.MSolve.Solution;
-	using MGroup.MSolve.Solution.AlgebraicModel;
-	using MGroup.NumericalAnalyzers;
-	using MGroup.Solvers.Direct;
 	using MGroup.Solvers.Iterative;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.PreconditionedConjugateGradient;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.PreconditionedConjugateGradient.Logging;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
-	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
-	using MGroup.Solvers.LinearSystem;
 	using MGroup.Solvers.Logging;
 	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
 	using MGroup.Solvers.Multigrid.CycleSchedules;
@@ -33,7 +24,6 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Solvers
 	using MGroup.Solvers.Multigrid.Geometric.Prolongations;
 	using MGroup.Solvers.Multigrid.Smoothing;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
 	using MGroup.Solvers.Multigrid.Tests.TestOptions;
 	using MGroup.Solvers.Multigrid.Tests.Utilities;
 
@@ -213,7 +203,7 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Solvers
 
 			// Setup solver
 			var pcgBuilder = new PcgAlgorithm.Factory();
-			pcgBuilder.Convergence = new PureResidualConvergence_v2();
+			pcgBuilder.Convergence = new PureResidualConvergence();
 			pcgBuilder.ResidualTolerance = 1E-10;
 			var solverBuilder = new PcgSolver.Factory();
 			solverBuilder.PcgAlgorithm = pcgBuilder.Build();

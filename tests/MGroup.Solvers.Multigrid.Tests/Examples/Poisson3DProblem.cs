@@ -4,10 +4,9 @@ namespace MGroup.Solvers.Multigrid.Tests.Examples
 	using System.Collections.Generic;
 	using System.Linq;
 	using System.Text;
-	using System.Threading.Tasks;
 
+	using MGroup.LinearAlgebra.Matrices.Builders;
 	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 
 	public static class Poisson3DProblem
 	{

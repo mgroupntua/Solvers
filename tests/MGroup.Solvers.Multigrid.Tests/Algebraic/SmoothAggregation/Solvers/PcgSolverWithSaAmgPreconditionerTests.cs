@@ -8,22 +8,13 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 	using System.Threading.Tasks;
 
 	using MGroup.Constitutive.Structural;
-	using MGroup.LinearAlgebra.Implementations.Managed;
 	using MGroup.LinearAlgebra.Iterative.PreconditionedConjugateGradient;
-	using MGroup.LinearAlgebra.Iterative.PreconditionedConjugateGradient.Logging;
-	using MGroup.LinearAlgebra.Matrices;
+	using MGroup.LinearAlgebra.Iterative.Stationary.CSR;
+	using MGroup.LinearAlgebra.Reordering;
 	using MGroup.LinearAlgebra.Vectors;
 	using MGroup.MSolve.Discretization.Dofs;
 	using MGroup.MSolve.Discretization.Entities;
 	using MGroup.MSolve.Solution;
-	using MGroup.MSolve.Solution.AlgebraicModel;
-	using MGroup.NumericalAnalyzers;
-	using MGroup.Solvers.Direct;
-	using MGroup.Solvers.Iterative;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
-	using MGroup.Solvers.LinearAlgebraExtensions.Reordering;
-	using MGroup.Solvers.LinearSystem;
 	using MGroup.Solvers.Logging;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation;
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Aggregates;
@@ -32,16 +23,9 @@ namespace MGroup.Solvers.Multigrid.Tests.Algebraic.SmoothAggregation.Solvers
 	using MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.Smoothing;
 	using MGroup.Solvers.Multigrid.CoarseSystemSolvers;
 	using MGroup.Solvers.Multigrid.CycleSchedules;
-	using MGroup.Solvers.Multigrid.Geometric;
-	using MGroup.Solvers.Multigrid.Geometric.Grids;
-	using MGroup.Solvers.Multigrid.Geometric.OperatorHierarchy;
-	using MGroup.Solvers.Multigrid.Geometric.Prolongations;
-	using MGroup.Solvers.Multigrid.Logging;
 	using MGroup.Solvers.Multigrid.Restriction;
 	using MGroup.Solvers.Multigrid.Smoothing;
 	using MGroup.Solvers.Multigrid.Tests.Examples;
-	using MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged;
-	using MGroup.Solvers.Multigrid.Tests.TestOptions;
 	using MGroup.Solvers.Multigrid.Tests.Utilities;
 
 	using Xunit;

@@ -6,8 +6,8 @@ namespace MGroup.Solvers.Multigrid.Tests.Geometric.Prolongations
 	using System.Text;
 	using System.Threading.Tasks;
 
+	using MGroup.LinearAlgebra.Matrices.Builders;
 	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 	using MGroup.Solvers.Multigrid.Tests.Geometric.Grids;
 
 	using Xunit;

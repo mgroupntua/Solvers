@@ -129,17 +129,5 @@ namespace MGroup.Solvers.Multigrid.Utilities
 
 			return true;
 		}
-
-		//public static double NormFrobernius(IReadOnlyMatrix matrix) => NormFrobernius((ISparseMatrix)matrix);
-
-		public static double NormFrobernius(ISparseMatrix matrix)
-		{
-			double sum = 0.0;
-			foreach (var entry in matrix.EnumerateNonZeros())
-			{
-				sum += entry.value * entry.value;
-			}
-			return Math.Sqrt(sum);
-		}
 	}
 }

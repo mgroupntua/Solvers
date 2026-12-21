@@ -4,10 +4,9 @@ namespace MGroup.Solvers.Multigrid.Algebraic.SmoothAggregation.NearNullspaceCand
 	using System.Collections.Generic;
 	using System.Text;
 
+	using MGroup.LinearAlgebra.Iterative.Stationary;
 	using MGroup.LinearAlgebra.Matrices;
 	using MGroup.LinearAlgebra.Vectors;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary;
-	using MGroup.Solvers.Multigrid.Smoothing;
 
 	public class StationaryIterationCandidatesRelaxation : INearNullspaceCandidatesRelaxationStrategy
 	{

@@ -1,7 +1,7 @@
 namespace MGroup.Solvers.Multigrid.Tests.TestOptions
 {
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary;
-	using MGroup.Solvers.LinearAlgebraExtensions.Iterative.Stationary.CSR;
+	using MGroup.LinearAlgebra.Iterative.Stationary;
+	using MGroup.LinearAlgebra.Iterative.Stationary.CSR;
 
 	public enum Smoothers
 	{

@@ -1,4 +1,4 @@
-namespace MGroup.Solvers.Multigrid.Tests.LinearAlgebraExtensions.Unchanged
+namespace MGroup.Solvers.Multigrid.Tests.Examples
 {
 	using System;
 	using System.Collections.Generic;

@@ -6,7 +6,7 @@ namespace MGroup.Solvers.Multigrid.Geometric.OperatorHierarchy
 	using System.Text;
 
 	using MGroup.LinearAlgebra.Matrices;
-	using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
+	using MGroup.LinearAlgebra.Matrices.Builders;
 	using MGroup.Solvers.Multigrid.Algorithms;
 	using MGroup.Solvers.Multigrid.GalerkinProducts;
 	using MGroup.Solvers.Multigrid.Geometric.Grids;
