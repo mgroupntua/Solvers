@@ -1,4 +1,4 @@
-namespace MGroup.Solvers.DDM.Tests
+namespace MGroup.Solvers.DDM.MpiTests
 {
 	using MGroup.Environments;
 	using MGroup.Environments.Mpi;

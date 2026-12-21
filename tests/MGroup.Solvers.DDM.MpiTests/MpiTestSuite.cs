@@ -3,7 +3,7 @@
 //TODO: Hande the case of 1 machine running multiple tests that need different number of processes (make sure the max needed 
 //      have been launched, deactivate the extras per test so that they do not mess with collectives). 
 //      Handle the case of multiple machines running tests. Facilite user with command line parameters to MPI exec
-namespace MGroup.Solvers.DDM.Tests
+namespace MGroup.Solvers.DDM.MpiTests
 {
 	using MGroup.Environments;
 	using MGroup.Environments.Mpi;

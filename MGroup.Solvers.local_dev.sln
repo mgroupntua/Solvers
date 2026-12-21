@@ -48,6 +48,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Solvers.Multigrid", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Solvers.Multigrid.Tests", "tests\MGroup.Solvers.Multigrid.Tests\MGroup.Solvers.Multigrid.Tests.csproj", "{AD786D31-4B59-311B-931D-3EFD4585AF95}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MGroup.Solvers.DDM.MpiTests", "tests\MGroup.Solvers.DDM.MpiTests\MGroup.Solvers.DDM.MpiTests.csproj", "{C2BEF29D-A7CC-4162-9AF9-CDCF0C6871D2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -126,6 +128,10 @@ Global
 		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AD786D31-4B59-311B-931D-3EFD4585AF95}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2BEF29D-A7CC-4162-9AF9-CDCF0C6871D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2BEF29D-A7CC-4162-9AF9-CDCF0C6871D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2BEF29D-A7CC-4162-9AF9-CDCF0C6871D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2BEF29D-A7CC-4162-9AF9-CDCF0C6871D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -149,6 +155,7 @@ Global
 		{365CA7FC-651F-14CC-698D-286E86FE4473} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{4932F375-C754-38C1-45B8-CE8858524DE4} = {9516266B-5BDB-4C5E-AA63-8D560BC7B1F4}
 		{AD786D31-4B59-311B-931D-3EFD4585AF95} = {70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}
+		{C2BEF29D-A7CC-4162-9AF9-CDCF0C6871D2} = {70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C4A38F9A-7AAB-41F9-BA59-93D03FCB7902}
