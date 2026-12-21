@@ -9,7 +9,8 @@ namespace MGroup.Solvers.Tests.TempUtilityClasses
 	using MGroup.LinearAlgebra.Implementations;
 	using MGroup.LinearAlgebra.Implementations.NativeWin64;
 	using MGroup.LinearAlgebra.Triangulation;
-	using Xunit.Abstractions;
+
+	using Xunit.Sdk;
 
 	public class NativeWin64ProviderChoice : IImplementationProviderChoice
 	{

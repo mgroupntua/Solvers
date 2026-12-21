@@ -7,7 +7,8 @@ namespace MGroup.Solvers.Tests.TempUtilityClasses
 	using System.Threading.Tasks;
 
 	using MGroup.Environments;
-	using Xunit.Abstractions;
+
+	using Xunit.Sdk;
 
 	public class SequentialEnvironmentChoice : IEnvironmentChoice
 	{

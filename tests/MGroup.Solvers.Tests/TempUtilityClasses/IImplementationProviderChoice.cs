@@ -8,7 +8,7 @@ namespace MGroup.Solvers.Tests.TempUtilityClasses
 
 	using MGroup.LinearAlgebra.Implementations;
 
-	using Xunit.Abstractions;
+	using Xunit.Sdk;
 
 	public interface IImplementationProviderChoice : IXunitSerializable
 	{

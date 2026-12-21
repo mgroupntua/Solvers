@@ -59,8 +59,8 @@ namespace MGroup.Solvers.DDM.FetiDP.CoarseProblem
 				pattern.ConnectIndices(globalDofs, false);
 			}
 
-			(int[] permutation, bool oldToNew) = reordering.FindPermutation(pattern);
-			return DofPermutation.Create(permutation, oldToNew);
+			Permutation permutation = reordering.FindPermutation(pattern);
+			return DofPermutation.Create(permutation);
 		}
 	}
 }

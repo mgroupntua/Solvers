@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using MGroup.LinearAlgebra.Matrices;
+using MGroup.LinearAlgebra.Matrices.Builders;
 using MGroup.MSolve.Discretization;
 using MGroup.MSolve.Discretization.Providers;
 using MGroup.Solvers.Commons;
 using MGroup.Solvers.DofOrdering;
-using MGroup.Solvers.LinearAlgebraExtensions.Matrices.Builders;
 
 //TODO: Instead of storing the raw CSR arrays, use a reusable DOK or CsrIndexer class. That class should provide methods to 
 //      assemble the values part of the global matrix more efficiently than the general purpose DOK. The general purpose DOK 

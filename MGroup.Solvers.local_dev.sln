@@ -1,7 +1,6 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.3.32929.385
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 
 # ------------------------
@@ -36,10 +35,6 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MGroup.Solvers", "src\MGroup.Solvers\MGroup.Solvers.csproj", "{90A9B907-EBB8-4E98-9515-D93AE229992B}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MGroup.Solvers.MachineLearning.Tests", "tests\MGroup.Solvers.MachineLearning.Tests\MGroup.Solvers.MachineLearning.Tests.csproj", "{730C8FA3-283B-4CFC-B05E-9496D4BFC84C}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MGroup.Solvers.MachineLearning", "src\MGroup.Solvers.MachineLearning\MGroup.Solvers.MachineLearning.csproj", "{D1336E82-439E-463E-BA80-5FBD3EF8D390}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MGroup.Solvers.Tests", "tests\MGroup.Solvers.Tests\MGroup.Solvers.Tests.csproj", "{483FA2E9-58FB-47EA-A41A-FC1EFB4618F6}"
 EndProject
@@ -89,14 +84,6 @@ Global
 		{90A9B907-EBB8-4E98-9515-D93AE229992B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{90A9B907-EBB8-4E98-9515-D93AE229992B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{90A9B907-EBB8-4E98-9515-D93AE229992B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{730C8FA3-283B-4CFC-B05E-9496D4BFC84C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{730C8FA3-283B-4CFC-B05E-9496D4BFC84C}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{730C8FA3-283B-4CFC-B05E-9496D4BFC84C}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{730C8FA3-283B-4CFC-B05E-9496D4BFC84C}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D1336E82-439E-463E-BA80-5FBD3EF8D390}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D1336E82-439E-463E-BA80-5FBD3EF8D390}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D1336E82-439E-463E-BA80-5FBD3EF8D390}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D1336E82-439E-463E-BA80-5FBD3EF8D390}.Release|Any CPU.Build.0 = Release|Any CPU
 		{483FA2E9-58FB-47EA-A41A-FC1EFB4618F6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{483FA2E9-58FB-47EA-A41A-FC1EFB4618F6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{483FA2E9-58FB-47EA-A41A-FC1EFB4618F6}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -175,8 +162,6 @@ Global
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{90A9B907-EBB8-4E98-9515-D93AE229992B} = {9516266B-5BDB-4C5E-AA63-8D560BC7B1F4}
-		{730C8FA3-283B-4CFC-B05E-9496D4BFC84C} = {70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}
-		{D1336E82-439E-463E-BA80-5FBD3EF8D390} = {9516266B-5BDB-4C5E-AA63-8D560BC7B1F4}
 		{483FA2E9-58FB-47EA-A41A-FC1EFB4618F6} = {70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}
 		{7625C642-71F0-45E3-A2CF-B19E4A2E407E} = {9516266B-5BDB-4C5E-AA63-8D560BC7B1F4}
 		{E0E18959-E658-4A50-AF18-574786AFBDE5} = {70B6F5C0-C6BF-49B2-AFD2-97BB2616F504}

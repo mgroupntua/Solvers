@@ -9,7 +9,8 @@ namespace MGroup.Solvers.Tests.TempUtilityClasses
 	using MGroup.LinearAlgebra.Implementations;
 	using MGroup.LinearAlgebra.Implementations.Managed;
 	using MGroup.LinearAlgebra.Triangulation;
-	using Xunit.Abstractions;
+
+	using Xunit.Sdk;
 
 	public class ManagedSequentialProviderChoice : IImplementationProviderChoice
 	{

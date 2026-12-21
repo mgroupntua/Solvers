@@ -76,8 +76,9 @@ namespace MGroup.Solvers.DofOrdering
                 //TODO: ISubdomainFreeDofOrdering could perhaps return whether the subdomainDofIndices are sorted or not.
                 pattern.ConnectIndices(subdomainDofIndices, false);
             }
-            (int[] permutation, bool oldToNew) = reorderingAlgorithm.FindPermutation(pattern);
-            FreeDofs.Reorder(permutation, oldToNew);
+
+			Permutation permutation = reorderingAlgorithm.FindPermutation(pattern);
+            FreeDofs.Reorder(permutation);
         }
 
 		public void ReorderNodeMajor(IEnumerable<INode> sortedNodes)

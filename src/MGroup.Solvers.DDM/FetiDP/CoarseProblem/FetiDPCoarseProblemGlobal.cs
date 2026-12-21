@@ -60,8 +60,7 @@ namespace MGroup.Solvers.DDM.FetiDP.CoarseProblem
 				if (permutation.IsBetter)
 				{
 					// The global dof ordering and the subdomain-global maps need to be updated.
-					coarseProblemDofs.GlobalDofOrderingCorner.Reorder(
-						permutation.PermutationArray, permutation.PermutationIsOldToNew);
+					coarseProblemDofs.GlobalDofOrderingCorner.Reorder(permutation.Permutation);
 					coarseProblemDofs.SubdomainToGlobalCornerDofs = environment.DoPerItemInGlobalMemory(
 						subdomainIDs, s => coarseProblemDofs.CalcSubdomainGlobalCornerDofMap(s));
 				}

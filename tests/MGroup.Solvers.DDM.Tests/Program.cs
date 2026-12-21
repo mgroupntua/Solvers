@@ -2,7 +2,7 @@ using MGroup.Solvers.DDM.Tests;
 
 class Program
 {
-	static void Main(string[] args)
+	static void RunTests(string[] args)
 	{
 		MpiTestSuite.RunTestsWith5Processes();
 		//MpiScalabilityAnalysisRunner.RunScalabilityAnalysesWith4Processes();
