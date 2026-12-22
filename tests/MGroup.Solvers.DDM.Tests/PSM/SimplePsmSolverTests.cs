@@ -36,7 +36,7 @@ namespace MGroup.Solvers.DDM.Tests.PSM
 		public static void TestForBrick3D(IEnvironmentChoice environment, IImplementationProviderChoice laProviderForSolver)
 			=> TestForBrick3DInternal(environment.Activate(), laProviderForSolver.Activate());
 
-		internal static void TestForBrick3DInternal(IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
+		public static void TestForBrick3DInternal(IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			// Environment
 			ComputeNodeTopology nodeTopology = Brick3DExample.CreateNodeTopology();
@@ -92,7 +92,7 @@ namespace MGroup.Solvers.DDM.Tests.PSM
 		public static void TestForLine1D(IEnvironmentChoice environment, IImplementationProviderChoice laProviderForSolver)
 			=> TestForLine1DInternal(environment.Activate(), laProviderForSolver.Activate());
 
-		internal static void TestForLine1DInternal(IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
+		public static void TestForLine1DInternal(IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			// Environment
 			ComputeNodeTopology nodeTopology = Line1DExample.CreateNodeTopology();
@@ -143,7 +143,7 @@ namespace MGroup.Solvers.DDM.Tests.PSM
 		public static void TestForPlane2D(IEnvironmentChoice environment, IImplementationProviderChoice laProviderForSolver)
 			=> TestForPlane2DInternal(environment.Activate(), laProviderForSolver.Activate());
 
-		internal static void TestForPlane2DInternal(IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
+		public static void TestForPlane2DInternal(IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			// Environment
 			ComputeNodeTopology nodeTopology = Plane2DExample.CreateNodeTopology();

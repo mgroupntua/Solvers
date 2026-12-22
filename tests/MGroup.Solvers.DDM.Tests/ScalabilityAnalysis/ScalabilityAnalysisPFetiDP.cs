@@ -44,7 +44,7 @@ namespace MGroup.Solvers.DDM.Tests.ScalabilityAnalysis
 			RunFullScalabilityAnalysisCantilever2DInternal(environment.Activate(), provider.Activate());
 		}
 
-		internal static void RunFullScalabilityAnalysisCantilever2DInternal(
+		public static void RunFullScalabilityAnalysisCantilever2DInternal(
 			IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 
@@ -67,7 +67,7 @@ namespace MGroup.Solvers.DDM.Tests.ScalabilityAnalysis
 			RunFullScalabilityAnalysisCantilever3DInternal(environment.Activate(), provider.Activate());
 		}
 
-		internal static void RunFullScalabilityAnalysisCantilever3DInternal(
+		public static void RunFullScalabilityAnalysisCantilever3DInternal(
 			IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			string outputDirectory = workingDirectory + @"\cantilever3D\";
@@ -89,7 +89,7 @@ namespace MGroup.Solvers.DDM.Tests.ScalabilityAnalysis
 			RunFullScalabilityAnalysisRve2DInternal(environment.Activate(), provider.Activate());
 		}
 
-		internal static void RunFullScalabilityAnalysisRve2DInternal(
+		public static void RunFullScalabilityAnalysisRve2DInternal(
 			IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			string outputDirectory = workingDirectory + @"\rve2D\";
@@ -111,7 +111,7 @@ namespace MGroup.Solvers.DDM.Tests.ScalabilityAnalysis
 			RunFullScalabilityAnalysisRve3DInternal(environment.Activate(),provider.Activate());
 		}
 
-		internal static void RunFullScalabilityAnalysisRve3DInternal(
+		public static void RunFullScalabilityAnalysisRve3DInternal(
 			IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			string outputDirectory = workingDirectory + @"\rve3D\";
