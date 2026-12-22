@@ -101,10 +101,8 @@ namespace MGroup.Solvers.DDM.PSM.StiffnessMatrices
 			int[] internalDofs = subdomainDofs.DofsInternalToFree;
 			SymmetricCscMatrix Kff = linearSystem.Matrix;
 			(int[] rowIndicesKii, int[] colOffsetsKii) = submatrixExtractor.ExtractSparsityPattern(Kff, internalDofs);
-			(int[] permutation, bool oldToNew) = reordering.FindPermutation(
-				internalDofs.Length, rowIndicesKii, colOffsetsKii);
-
-			subdomainDofs.ReorderInternalDofs(DofPermutation.Create(permutation, oldToNew));
+			Permutation permutation = reordering.FindPermutation(internalDofs.Length, rowIndicesKii, colOffsetsKii);
+			subdomainDofs.ReorderInternalDofs(DofPermutation.Create(permutation));
 		}
 
 		public class Factory : IPsmSubdomainMatrixManagerFactory<SymmetricCscMatrix>

@@ -51,7 +51,7 @@ namespace MGroup.Solvers.DDM.Tests.PFetiDP
 			TestForBrick3DInternal(coarseDistributed, coarseJacobi, coarseReortho, environment.Activate(), provider.Activate());
 		}
 
-		internal static void TestForBrick3DInternal(bool isCoarseProblemDistributed, bool useCoarseJacobiPreconditioner,
+		public static void TestForBrick3DInternal(bool isCoarseProblemDistributed, bool useCoarseJacobiPreconditioner,
 			bool useReorthogonalizedPcg, IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			// Environment
@@ -145,7 +145,7 @@ namespace MGroup.Solvers.DDM.Tests.PFetiDP
 			TestForPlane2DInternal(coarseDistributed, coarseJacobi, coarseReortho, environment.Activate(), provider.Activate());
 		}
 
-		internal static void TestForPlane2DInternal(bool isCoarseProblemDistributed, bool useCoarseJacobiPreconditioner,
+		public static void TestForPlane2DInternal(bool isCoarseProblemDistributed, bool useCoarseJacobiPreconditioner,
 			bool useReorthogonalizedPcg, IComputeEnvironment environment, IImplementationProvider laProviderForSolver)
 		{
 			// Environment

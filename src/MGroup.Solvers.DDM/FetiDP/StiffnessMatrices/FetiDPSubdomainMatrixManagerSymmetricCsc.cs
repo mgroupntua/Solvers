@@ -193,10 +193,8 @@ namespace MGroup.Solvers.DDM.FetiDP.StiffnessMatrices
 			int[] internalDofs = subdomainDofs.DofsInternalToRemainder;
 			(int[] rowIndicesKii, int[] colOffsetsKii) =
 				submatrixExtractorBoundaryInternal.ExtractSparsityPattern(Krr, internalDofs);
-			(int[] permutation, bool oldToNew) = reordering.FindPermutation(
-				internalDofs.Length, rowIndicesKii, colOffsetsKii);
-
-			subdomainDofs.ReorderInternalDofs(DofPermutation.Create(permutation, oldToNew));
+			Permutation permutation = reordering.FindPermutation(internalDofs.Length, rowIndicesKii, colOffsetsKii);
+			subdomainDofs.ReorderInternalDofs(DofPermutation.Create(permutation));
 		}
 
 		public void ReorderRemainderDofs()
@@ -205,10 +203,8 @@ namespace MGroup.Solvers.DDM.FetiDP.StiffnessMatrices
 			SymmetricCscMatrix Kff = linearSystem.Matrix;
 			(int[] rowIndicesKrr, int[] colOffsetsKrr) =
 				submatrixExtractorCornerRemainder.ExtractSparsityPattern(Kff, remainderDofs);
-			(int[] permutation, bool oldToNew) = reordering.FindPermutation(
-				remainderDofs.Length, rowIndicesKrr, colOffsetsKrr);
-
-			subdomainDofs.ReorderRemainderDofs(DofPermutation.Create(permutation, oldToNew));
+			Permutation permutation = reordering.FindPermutation(remainderDofs.Length, rowIndicesKrr, colOffsetsKrr);
+			subdomainDofs.ReorderRemainderDofs(DofPermutation.Create(permutation));
 		}
 
 		public class Factory : IFetiDPSubdomainMatrixManagerFactory<SymmetricCscMatrix>

@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+
+using MGroup.LinearAlgebra.Reordering;
 using MGroup.MSolve.DataStructures;
 using MGroup.MSolve.Discretization;
 using MGroup.MSolve.Discretization.Entities;
@@ -274,6 +276,23 @@ namespace MGroup.Solvers
 				//{
 				//    nodeRow[dofID.Key] = permutationOldToNew[dofID.Value];
 				//}
+			}
+		}
+
+		/// <summary>
+		/// Renumbers the dof indices according to the given permutation. 
+		/// </summary>
+		/// <param name="permutation">Contains the oldToNew and newToOld permutation vectors.</param>
+		public void Reorder(Permutation permutation)
+		{
+			int[] permutationOldToNew = permutation.PermutationArrayLazy;
+			foreach (var nodeRow in data.Values)
+			{
+				var dofIDs = new List<KeyValuePair<int, int>>(nodeRow);
+				foreach (var dofIDPair in dofIDs)
+				{
+					nodeRow[dofIDPair.Key] = permutationOldToNew[dofIDPair.Value];
+				}
 			}
 		}
 

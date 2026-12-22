@@ -32,11 +32,11 @@ namespace MGroup.Solvers.Tests.Direct
 			benchmark.RunAnalysisAndCheck(algebraicModel, solver, 1E-2);
 		}
 
-		[SkippableFact]
+		[Fact]
 		public static void TestWithNativeLibsForLargeSystem()
 		{
 			// Dense solver is too slow for a ~17.000 dof linear system, without MKL
-			Skip.IfNot(TestSettings.LibsToTest.Win64IntelMkl, TestSettings.SkipMessage);
+			Assert.SkipUnless(TestSettings.LibsToTest.Win64IntelMkl, TestSettings.SkipMessage);
 			LinearAlgebra.LibrarySettings.GlobalProvider = new NativeWin64ImplementationProvider();
 
 			CantileverBeam benchmark = new CantileverBeam.Builder().BuildWithQuad4Elements(200, 10);

@@ -11,6 +11,7 @@ namespace MGroup.Solvers.DDM.Tests.PSM
 	using MGroup.Solvers.DDM.Tests.ExampleModels;
 	using MGroup.Solvers.DofOrdering;
 	using MGroup.Solvers.Tests;
+	using MGroup.Solvers.Tests.Mocks;
 	using MGroup.Solvers.Tests.TempUtilityClasses;
 
 	using Xunit;
@@ -23,7 +24,7 @@ namespace MGroup.Solvers.DDM.Tests.PSM
 		public static void TestForLine1D(IEnvironmentChoice environment) 
 			=> TestForLine1DInternal(environment.Activate());
 
-		internal static void TestForLine1DInternal(IComputeEnvironment environment)
+		public static void TestForLine1DInternal(IComputeEnvironment environment)
 		{
 			ComputeNodeTopology nodeTopology = Line1DExample.CreateNodeTopology();
 			environment.Initialize(nodeTopology);
@@ -40,7 +41,7 @@ namespace MGroup.Solvers.DDM.Tests.PSM
 		public static void TestForPlane2D(IEnvironmentChoice environment)
 			=> TestForPlane2DInternal(environment.Activate());
 
-		internal static void TestForPlane2DInternal(IComputeEnvironment environment)
+		public static void TestForPlane2DInternal(IComputeEnvironment environment)
 		{
 			ComputeNodeTopology nodeTopology = Plane2DExample.CreateNodeTopology();
 			environment.Initialize(nodeTopology);

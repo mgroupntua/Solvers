@@ -1,66 +1,36 @@
 namespace MGroup.Solvers.DDM.Commons
 {
+	using MGroup.LinearAlgebra.Reordering;
+
 	public class DofPermutation
 	{
-		private DofPermutation(bool isBetter, int[] permutationArray, bool permutationIsOldToNew)
+		private DofPermutation(bool isBetter, Permutation permutation)
 		{
 			this.IsBetter = isBetter;
-			this.PermutationArray = permutationArray;
-			this.PermutationIsOldToNew = permutationIsOldToNew;
+			this.Permutation = permutation;
 		}
 
 		public bool IsBetter { get; }
-		public int[] PermutationArray { get; }
-		public bool PermutationIsOldToNew { get; }
 
-		public static DofPermutation Create(int[] permutationArray, bool permutationIsOldToNew)
-			=> new DofPermutation(true, permutationArray, permutationIsOldToNew);
+		public Permutation Permutation { get; }
+
+		public static DofPermutation Create(Permutation permutation)
+			=> new DofPermutation(true, permutation);
 
 		public static DofPermutation CreateNoPermutation()
-			=> new DofPermutation(false, null, false);
+			=> new DofPermutation(false, null);
 
-		public int[] ReorderKeysOfDofIndicesMap(int[] dofIndicesMap)
-		{
-			int numDofs = PermutationArray.Length;
-			var result = new int[numDofs];
-			if (PermutationIsOldToNew)
-			{
-				for (int i = 0; i < numDofs; ++i)
-				{
-					result[PermutationArray[i]] = dofIndicesMap[i]; // i is old index
-				}
-			}
-			else
-			{
-				for (int i = 0; i < numDofs; ++i)
-				{
-					result[i] = dofIndicesMap[PermutationArray[i]]; // i is new index
-				}
-			}
-			return result;
-		}
+		public int[] ReorderKeysOfDofIndicesMap(int[] dofIndicesMap) => Permutation.PermuteIntArray(dofIndicesMap);
 
 		public int[] ReorderValuesOfDofIndicesMap(int[] dofIndicesMap)
 		{
-			int[] oldToNewValues;
-			if (PermutationIsOldToNew)
-			{
-				oldToNewValues = PermutationArray;
-			}
-			else
-			{
-				oldToNewValues = new int[PermutationArray.Length];
-				for (int i = 0; i < PermutationArray.Length; ++i)
-				{
-					oldToNewValues[PermutationArray[i]] = i;
-				}
-			}
-
+			int[] oldToNewValues = Permutation.PermutationArrayLazy;
 			var result = new int[dofIndicesMap.Length];
 			for (int i = 0; i < result.Length; ++i)
 			{
 				result[i] = oldToNewValues[dofIndicesMap[i]];
 			}
+
 			return result;
 		}
 	}

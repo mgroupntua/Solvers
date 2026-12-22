@@ -9,7 +9,7 @@ namespace MGroup.Solvers.Tests.TempUtilityClasses
 	using MGroup.Environments;
 	using MGroup.Environments.Mpi;
 
-	using Xunit.Abstractions;
+	using Xunit.Sdk;
 
 	public class MpiEnvironmentChoice : IEnvironmentChoice
 	{
