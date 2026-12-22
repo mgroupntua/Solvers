@@ -15,7 +15,7 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="MGroup.FEM.Thermal" Version="0.2.0-unstable.152" />
+    <PackageReference Include="MGroup.FEM.Thermal" Version="0.2.0-unstable.155" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="xunit.v3" Version="4.0.4" />
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
@@ -25,10 +25,10 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalMSolveProjects)' == 'false'">
-    <PackageReference Include="MGroup.Environments" Version="0.2.0-unstable.12" />
-    <PackageReference Include="MGroup.FEM.Structural" Version="0.2.0-unstable.152" />
-    <PackageReference Include="MGroup.LinearAlgebra.Implementations.NativeWin64" Version="0.1.0-unstable.291" />
-    <PackageReference Include="MGroup.NumericalAnalyzers.Discretization" Version="0.2.0-unstable.83" />
+    <PackageReference Include="MGroup.Environments" Version="0.2.0-unstable.29" />
+    <PackageReference Include="MGroup.FEM.Structural" Version="0.2.0-unstable.155" />
+    <PackageReference Include="MGroup.LinearAlgebra.Implementations.NativeWin64" Version="0.1.0-unstable.312" />
+    <PackageReference Include="MGroup.NumericalAnalyzers.Discretization" Version="0.2.0-unstable.86" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(UseLocalMSolveProjects)' == 'true'">

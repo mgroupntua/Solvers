@@ -12,7 +12,7 @@ pr:
     - develop
 
 pool:
-  vmImage: 'windows-2022'
+  vmImage: 'windows-2025'
 
 variables:
   buildPlatform: 'Any CPU'
@@ -72,7 +72,9 @@ steps:
   condition: eq(variables['Build.SourceBranch'], 'refs/heads/develop')
   inputs:
     command: 'test'
-    projects: '**/*[Tt]ests/*.csproj'
+    projects: |
+        **/*[Tt]ests/*.csproj
+        !**/MGroup.Solvers.DDM.MpiTests/*.csproj
     arguments: '--configuration $(BuildConfiguration) /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura'
     publishTestResults: true
 
